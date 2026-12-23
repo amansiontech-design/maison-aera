@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAISON VÉRA | Couture & Flagship Storefront</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="brand-logo">MAISON VÉRA<span>.</span></a>
+
+        <div class="nav-center">
+            <a href="#lookbook">Runway</a>
+            <a href="#collection">Collection</a>
+            <a href="#atelier">Atelier</a>
+        </div>
+
+        <div class="nav-right">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="Search garments..." oninput="renderCatalog()">
+            </div>
+
+            <button class="icon-btn" onclick="openSavedModal()" aria-label="Saved Pieces">
+                <i class="fa-regular fa-heart"></i>
+                <span class="badge badge-soft" id="saved-count">0</span>
+            </button>
+
+            <button class="icon-btn" onclick="toggleCart()" aria-label="Shopping Bag">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="badge" id="cart-count">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="eyebrow">PARIS • MILAN • FALL / WINTER 2026</span>
+            <h1>Sculpted Form.<br>Enduring Grace.</h1>
+            <p class="hero-desc">Architectural tailoring, hand-finished textiles, and limited-run seasonal pieces crafted for lasting wear.</p>
+            <div class="hero-actions">
+                <a href="#collection" class="btn-primary">Explore Collection</a>
+                <a href="#lookbook" class="btn-ghost">Runway Edit</a>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <span>SCROLL</span>
+            <div class="line"></div>
+        </div>
+    </header>
+
+    <!-- Value Strip -->
+    <section class="editorial-strip">
+        <div class="strip-item">
+            <i class="fa-solid fa-gem"></i>
+            <span>Carefully Selected Wool, Silk & Cashmere</span>
+        </div>
+        <div class="strip-item">
+            <i class="fa-solid fa-scissors"></i>
+            <span>Small-Batch Seasonal Editions</span>
+        </div>
+        <div class="strip-item">
+            <i class="fa-solid fa-box-open"></i>
+            <span>Tracked Delivery & Easy Sizing Support</span>
+        </div>
+    </section>
+
+    <!-- Collection -->
+    <section class="section" id="collection">
+        <div class="section-top">
+            <div>
+                <span class="section-tag">SEASON 04 ARCHIVE</span>
+                <h2>The Signature Wardrobe</h2>
+            </div>
+
+            <div class="controls-row">
+                <div class="filter-group">
+                    <button class="filter-pill active" onclick="filterCategory('all', this)">All Pieces</button>
+                    <button class="filter-pill" onclick="filterCategory('outerwear', this)">Outerwear</button>
+                    <button class="filter-pill" onclick="filterCategory('tailoring', this)">Tailoring</button>
+                    <button class="filter-pill" onclick="filterCategory('evening', this)">Evening</button>
+                </div>
+
+                <select id="sort-select" class="sort-select" onchange="renderCatalog()" aria-label="Sort garments">
+                    <option value="featured">Sort: Curated</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid-4" id="products-grid"></div>
+    </section>
+
+    <!-- Runway Lookbook -->
+    <section class="lookbook-section" id="lookbook">
+        <div class="lookbook-media">
+            <img id="lookbook-img" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85" alt="Runway Lookbook">
+        </div>
+        <div class="lookbook-chapters">
+            <span class="section-tag">RUNWAY STUDY</span>
+            <h2>Proportion & Movement</h2>
+            <div class="chapter-card active" onclick="setLookbook(0, this)">
+                <span class="chapter-num">01</span>
+                <div>
+                    <h3>Monolithic Coats</h3>
+                    <p>Double-faced coats with structured shoulders and clean drape.</p>
+                </div>
+            </div>
+            <div class="chapter-card" onclick="setLookbook(1, this)">
+                <span class="chapter-num">02</span>
+                <div>
+                    <h3>Fluid Eveningwear</h3>
+                    <p>Bias-cut silhouettes designed to move naturally with light.</p>
+                </div>
+            </div>
+            <div class="chapter-card" onclick="setLookbook(2, this)">
+                <span class="chapter-num">03</span>
+                <div>
+                    <h3>Structured Suiting</h3>
+                    <p>Balanced blazers and tailored trousers for day-to-evening wear.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atelier -->
+    <section class="atelier-banner" id="atelier">
+        <div class="atelier-inner">
+            <span class="section-tag">THE ATELIER</span>
+            <h2>Crafted Beyond Seasons</h2>
+            <p>Each garment is planned around balanced proportions, clean seams, and dependable fit—ready to connect with a real catalog, inventory API, and checkout flow.</p>
+            <button class="btn-primary" onclick="openQuickView(1)">Inspect Flagship Piece</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <a href="#" class="brand-logo">MAISON VÉRA<span>.</span></a>
+                <p class="footer-note">Editorial storefront prototype built with semantic HTML, responsive CSS, and modular JavaScript.</p>
+            </div>
+            <div>
+                <h4>Client Concierge</h4>
+                <a href="#collection">Measurements & Fit</a>
+                <a href="#lookbook">Shipping & Returns</a>
+                <a href="#atelier">Garment Care</a>
+            </div>
+            <div>
+                <h4>Showrooms</h4>
+                <p>Rue Saint-Honoré, Paris</p>
+                <p>Via Montenapoleone, Milan</p>
+                <p>Kala Ghoda, Mumbai</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 MAISON VÉRA. ALL RIGHTS RESERVED.</span>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div class="modal-backdrop" id="quick-view-modal" onclick="closeModalOnBackdrop(event, 'quick-view-modal')">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeQuickView()" aria-label="Close modal">&times;</button>
+            <div class="modal-img">
+                <img id="qv-img" src="" alt="">
+            </div>
+            <div class="modal-details">
+                <span class="section-tag" id="qv-category"></span>
+                <h3 id="qv-title"></h3>
+                <p class="qv-price" id="qv-price"></p>
+                <p class="qv-desc" id="qv-desc"></p>
+                <p class="qv-fabric" id="qv-fabric"></p>
+
+                <div class="size-selector">
+                    <label>Select Size</label>
+                    <div class="sizes" id="size-options">
+                        <button type="button" class="size-btn" onclick="selectSize(this, 'XS')">XS</button>
+                        <button type="button" class="size-btn active" onclick="selectSize(this, 'S')">S</button>
+                        <button type="button" class="size-btn" onclick="selectSize(this, 'M')">M</button>
+                        <button type="button" class="size-btn" onclick="selectSize(this, 'L')">L</button>
+                        <button type="button" class="size-btn" onclick="selectSize(this, 'XL')">XL</button>
+                    </div>
+                </div>
+
+                <button class="btn-primary full-width" id="qv-add-btn">Add to Shopping Bag</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Saved Modal -->
+    <div class="modal-backdrop" id="saved-modal" onclick="closeModalOnBackdrop(event, 'saved-modal')">
+        <div class="modal-card single-col">
+            <button class="modal-close" onclick="closeSavedModal()" aria-label="Close modal">&times;</button>
+            <div class="modal-details">
+                <span class="section-tag">PERSONAL EDIT</span>
+                <h3>Saved Pieces</h3>
+                <div id="saved-list" class="saved-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bag Drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleCart()"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="drawer-header">
+            <h3>Shopping Bag (<span id="drawer-count">0</span>)</h3>
+            <button class="modal-close" onclick="toggleCart()" aria-label="Close bag">&times;</button>
+        </div>
+        <div class="drawer-body" id="cart-items"></div>
+        <div class="drawer-footer">
+            <div class="subtotal-line">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal">₹0</strong>
+            </div>
+            <button class="btn-primary full-width" onclick="handleCheckout()">Checkout Demo</button>
+        </div>
+    </aside>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
